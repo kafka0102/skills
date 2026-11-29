@@ -21,15 +21,15 @@ flowchart LR
   K -->|"全部完成"| L["总验收"]
 ```
 
-`matt-dev-workflow` 不复制原生 skill，而是在各阶段之间做编排，并补上无人阶段规则。`matt-direct-dev-workflow` 复用同一条前半流程，只把实现改成直接交付。
+`matt-dev-workflow` 在各阶段之间做编排，并内建完整的 grill、spec、tickets、TDD、review 和 commit 规则。原生阶段技能可调用时用来补充细节，不可调用时不会阻断流程；该技能还会在需求存在阻塞式歧义时先停下来确认。`matt-direct-dev-workflow` 复用同一条前半流程，只把实现改成直接交付。
 
 | 流程节点 | 原生 skill | 产出 |
 | --- | --- | --- |
-| Grill | `/grill-with-docs`（`grilling` + `domain-modeling`） | 共识、术语、ADR |
-| Spec | `/to-spec` | 可验收的 spec 与 seam |
-| Tickets | `/to-tickets` | tracer-bullet tickets、阻塞边、frontier |
-| TDD 实现 | `/implement`（内含 `/tdd`） | 红 → 绿的代码切片 |
-| Review | `/code-review` | `Standards`、`Spec` 两轴结论 |
+| Grill | 内建 grill；可用时参考 `/grill-with-docs` | 共识、术语、ADR |
+| Spec | 内建 spec；可用时参考 `/to-spec` | 可验收的 spec 与 seam |
+| Tickets | 内建拆分；可用时参考 `/to-tickets` | tracer-bullet tickets、阻塞边、frontier |
+| TDD 实现 | 内建 implement 合同；可用时参考 `/implement`、`/tdd` | 红 → 绿的代码切片 |
+| Review | 内建双轴 review；可用时参考 `/code-review` | `Standards`、`Spec` 两轴结论 |
 
 同一时间只推进一张 frontier ticket；完成、审查和记录之后，才进入下一张。
 
@@ -59,4 +59,4 @@ flowchart LR
 
 ## 使用条件
 
-Matt workflow 需要先运行 `/setup-matt-pocock-skills`。Issue workflow 还需要当前目录有 git `origin`，并已登录对应的 `gh` 或 `glab`。目前 Issue 适配只组合 `matt-dev-workflow`，没有直接交付版本。
+Matt workflow 需要目标仓库先运行 `/setup-matt-pocock-skills`。原生阶段技能不可直接调用时，`matt-dev-workflow` 使用内建规则继续。Issue workflow 还需要当前目录有 git `origin`，并已登录对应的 `gh` 或 `glab`。目前 Issue 适配只组合 `matt-dev-workflow`，没有直接交付版本。
